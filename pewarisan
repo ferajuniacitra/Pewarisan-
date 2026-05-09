@@ -1,0 +1,183 @@
+class TokoBuku:
+    def __init__(self, nama, alamat):
+       self.nama = nama
+       self.alamat = alamat
+
+    def tampilkanInfoToko(self):
+        print("Nama Toko: ", self.nama)
+        print("Alamat Toko: ", self.alamat)
+
+class BukuFiksi(TokoBuku):
+    def __init__(self, nama, alamat, judul, harga, stok):
+        super().__init__(nama, alamat)
+        self.judul = judul
+        self.harga = harga
+        self.stok = stok
+        
+    def tampilkanNama_penulis(self):
+        print("Nama Penulis   : ", self.nama)
+    def tampilkanAlamat_penerbit(self):
+        print("Alamat Penerbit: ", self.alamat)
+    def tampilkanJudul(self):
+        print("Judul Buku     : ", self.judul)
+    def tampilkanHarga(self):
+        print("Harga Buku     : ", self.harga)
+    def tampilkanStok(self):
+        print("Stok Buku      : ", self.stok)
+    def tampilkanJual(self, jumlah_beli):
+        if jumlah_beli > self.stok:
+            print("Stok tidak cukup!")
+            return
+        self.stok -= jumlah_beli
+        total = jumlah_beli * self.harga
+        print("Total bayar   : ", total)
+        print("Sisa stok     : ", self.stok)
+    def tampilkanTambah_stok(self, jumlah_stok):
+        self.stok += jumlah_stok
+        print("Stok berhasil ditambah : ", jumlah_stok)
+        print("Stok terbaru           : ", self.stok)
+
+class BukuNonFiksi(TokoBuku):
+    def __init__(self, nama, alamat, judul, harga, stok):
+        super().__init__(nama, alamat)
+        self.judul = judul
+        self.harga = harga
+        self.stok = stok
+        
+    def tampilkanNama_penulis(self):
+        print("Nama Penulis   : ", self.nama)
+    def tampilkanAlamat_penerbit(self):
+        print("Alamat Penerbit: ", self.alamat)
+    def tampilkanJudul(self):
+        print("Judul Buku     : ", self.judul)
+    def tampilkanHarga(self):
+        print("Harga Buku     : ", self.harga)
+    def tampilkanStok(self):
+        print("Stok Buku      : ", self.stok)
+    def tampilkanJual(self, jumlah_beli):
+        if jumlah_beli > self.stok:
+            print("Stok tidak cukup!")
+            return
+        self.stok -= jumlah_beli
+        total = jumlah_beli * self.harga
+        print("Total bayar       : ", total)
+        print("Sisa stok         : ", self.stok)
+    def tampilkanTambah_stok(self, jumlah_stok):
+        self.stok += jumlah_stok
+        print("Stok berhasil ditambah :", jumlah_stok)
+        print("Stok terbaru           :", self.stok)
+
+buku1 = None
+buku2 = None
+
+while True:
+    print("\nMENU TOKO BUKU")
+    print("1. Input Buku 1 (Fiksi)")
+    print("2. Input Buku 2 (Non Fiksi)")
+    print("3. Lihat Data Buku")
+    print("4. Penjualan")
+    print("5. Tambah Stok")
+    print("6. Keluar")
+
+    pilihan = input("Pilih menu (1-6): ")
+
+    if pilihan == "1":
+        print("\n--- INPUT BUKU 1 (FIKSI) ---")
+        nama    = input("Masukkan Nama Penulis    : ")
+        alamat  = input("Masukkan Alamat Penerbit : ")
+        judul   = input("Masukkan Judul Buku      : ")
+        harga   = int(input("Masukkan Harga Buku      : "))
+        stok    = int(input("Masukkan Jumlah Stok     : "))
+        buku1   = BukuFiksi(nama, alamat, judul, harga, stok)
+        print(f"Buku 1 '{judul}' berhasil diinput!")
+
+    elif pilihan == "2":
+        print("\n--- INPUT BUKU 2 (NON FIKSI) ---")
+        nama    = input("Masukkan Nama Penulis    : ")
+        alamat  = input("Masukkan Alamat Penerbit : ")
+        judul   = input("Masukkan Judul Buku      : ")
+        harga   = int(input("Masukkan Harga Buku      : "))
+        stok    = int(input("Masukkan Jumlah Stok     : "))
+        buku2   = BukuNonFiksi(nama, alamat, judul, harga, stok)
+        print(f"Buku 2 '{judul}' berhasil diinput!")
+
+    elif pilihan == "3":
+        print("\n--- DATA BUKU ---")
+        for i in range(1, 3):
+            if i == 1:
+                buku = buku1
+            else:
+                buku = buku2
+
+            if buku:
+                print(f"\n[Buku {i}]")
+                buku.tampilkanNama_penulis()
+                buku.tampilkanAlamat_penerbit()
+                buku.tampilkanJudul()
+                buku.tampilkanHarga()
+                buku.tampilkanStok()
+            else:
+                print(f"Buku {i} belum diinput.")
+
+    elif pilihan == "4":
+        print("\n--- PENJUALAN ---")
+        for i in range(1, 3):
+            if i == 1:
+                buku = buku1
+            else:
+                buku = buku2
+
+            if buku:
+                print(f"{i}.", buku.judul)
+            else:
+                print(f"{i}. belum diinput")
+
+        pilih_buku = input("Pilih buku (1/2): ")
+        jumlah = int(input("Jumlah yang dibeli : "))
+
+        if pilih_buku == "1":
+            buku_terpilih = buku1
+        elif pilih_buku == "2":
+            buku_terpilih = buku2
+        else:
+            buku_terpilih = None
+
+        if buku_terpilih:
+            buku_terpilih.tampilkanJual(jumlah)
+        else:
+            print("Buku tidak valid atau belum diinput")
+
+    elif pilihan == "5":
+        print("\n--- TAMBAH STOK ---")
+        for i in range(1, 3):
+            if i == 1:
+                buku = buku1
+            else:
+                buku = buku2
+
+            if buku:
+                print(f"{i}.", buku.judul)
+            else:
+                print(f"{i}. belum diinput")
+
+        pilih_buku = input("Pilih buku (1/2): ")
+        tambah = int(input("Jumlah tambah stok     : "))
+
+        if pilih_buku == "1":
+            buku_terpilih = buku1
+        elif pilih_buku == "2":
+            buku_terpilih = buku2
+        else:
+            buku_terpilih = None
+
+        if buku_terpilih:
+            buku_terpilih.tampilkanTambah_stok(tambah)
+        else:
+            print("Buku tidak valid atau belum diinput.")
+
+    elif pilihan == "6":
+        print("Terima kasih, sampai jumpa!")
+        break
+
+    else:
+        print("Pilihan tidak valid, coba lagi.")
